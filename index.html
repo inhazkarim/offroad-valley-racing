@@ -422,7 +422,8 @@ const TerrainSystem=(()=>{
     if(G.car){const cut=G.car.x-1000;G.pickups=G.pickups.filter(p=>!p.taken&&p.x>cut);G.patches=G.patches.filter(p=>p.x1>cut);G.scenery=G.scenery.filter(s=>s.x>cut);G.skidMarks=G.skidMarks.filter(s=>s.x>cut);}
   }
   return{BRIDGE_PERIOD:BP,BRIDGE_OFFSET:BO,BRIDGE_LEN:BL,getBridgeSpan,baseWaveY,ground,surfaceY,surfaceSlope,generateAhead};
-})();VehicleSensitivityController{
+})();
+ class VehicleSensitivityController{
   constructor(cfg=VS){this.config=cfg;this.gasInput=0;this.brakeInput=0;this.rawGas=false;this.rawBrake=false;}
   setInput({gas=false,brake=false}={}){this.rawGas=!!gas;this.rawBrake=!!brake;}
   reset(){this.gasInput=0;this.brakeInput=0;this.rawGas=false;this.rawBrake=false;}
@@ -715,20 +716,16 @@ const GameRenderer=(()=>{
       fc.fillStyle=hg;fc.strokeStyle='#111417';fc.lineWidth=1.35;
       fc.beginPath();fc.moveTo(-45,-34);fc.lineTo(13,-34);fc.lineTo(20,-15);fc.lineTo(44,-13);fc.lineTo(46,7);fc.lineTo(43,7);
       fc.arc(33,15,18.2,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-14,10);fc.arc(-33,15,18.2,M.PI*1.88,M.PI*1.12,true);fc.lineTo(-46,7);fc.closePath();fc.fill();fc.stroke();
-      // Subtle mud dust along lower rocker & fender flares
       fc.fillStyle='rgba(118,96,60,.36)';fc.fillRect(-14,5,28,5);
       fc.strokeStyle='#96a1ab';fc.lineWidth=1.2;fc.beginPath();fc.moveTo(-43,-32.5);fc.lineTo(11.5,-32.5);fc.moveTo(20,-14);fc.lineTo(42,-12.2);fc.stroke();
-      // Boxy H1 side windows & doors + exposed hinges
       glass(fc,[[-41,-31],[-24,-31],[-24,-16],[-41,-16]],.78);glass(fc,[[-20,-31],[-3,-31],[-3,-16],[-20,-16]],.78);glass(fc,[[1,-31],[11,-31],[17,-16],[1,-16]],.78);
       glint(fc,-38,-28,-29,-18);glint(fc,-16,-28,-8,-18);glint(fc,4,-28,12,-18);
       fc.strokeStyle='#1c2024';fc.lineWidth=1;fc.strokeRect(-22,-15,19,20);fc.strokeRect(0,-15,19,20);
       fc.fillStyle='#2a2f34';fc.fillRect(19,-13,7,4.5);fc.fillRect(-44,2,5,6);
-      // Heavy steel brush-guard bull-bar & winch + round H1 headlight
       fc.fillStyle='#24282c';fc.strokeStyle='#0d0f10';fc.lineWidth=1.2;fc.beginPath();fc.roundRect(43,-12,6,19,1.5);fc.fill();fc.stroke();
       fc.beginPath();fc.roundRect(44,3,7,6,1.5);fc.fill();fc.stroke();
       fc.fillStyle='#d8f0ff';fc.beginPath();fc.arc(45,-7,2.4,0,TAU);fc.fill();fc.stroke();
       fc.fillStyle='#e63228';fc.beginPath();fc.roundRect(-47,-8,2.5,6,.6);fc.fill();
-      // Fender arches
       fc.fillStyle='#454c54';fc.strokeStyle='#111417';fc.lineWidth=1.2;
       fc.beginPath();fc.arc(-33,15,20.5,M.PI*1.12,M.PI*1.88);fc.arc(-33,15,17.5,M.PI*1.88,M.PI*1.12,true);fc.closePath();fc.fill();fc.stroke();
       fc.beginPath();fc.arc(33,15,20.5,M.PI*1.12,M.PI*1.88);fc.arc(33,15,17.5,M.PI*1.88,M.PI*1.12,true);fc.closePath();fc.fill();fc.stroke();
@@ -739,52 +736,39 @@ const GameRenderer=(()=>{
       fc.fillStyle=pg;fc.strokeStyle='#08090a';fc.lineWidth=1.4;
       fc.beginPath();fc.moveTo(-45,-35);fc.lineTo(14,-36);fc.lineTo(22,-15);fc.lineTo(44,-12);fc.lineTo(47,6);fc.lineTo(44,6);
       fc.arc(34,15,18.2,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-14,10);fc.arc(-34,15,18.2,M.PI*1.88,M.PI*1.12,true);fc.lineTo(-46,6);fc.closePath();fc.fill();fc.stroke();
-      // Tactical armored plates, rivets & metallic trim strips
       fc.strokeStyle='#636b73';fc.lineWidth=1.2;fc.beginPath();fc.moveTo(-43,-33.5);fc.lineTo(13,-34.5);fc.moveTo(22,-14);fc.lineTo(42,-11.5);fc.stroke();
       fc.fillStyle='#4a5058';fc.fillRect(-16,5,32,4);
-      // Narrow armored slit windows with subtle diamond mesh look
       glass(fc,[[-41,-31],[-26,-31],[-26,-20],[-41,-20]],.84);glass(fc,[[-21,-31],[-3,-31],[-3,-20],[-21,-20]],.84);glass(fc,[[2,-31],[12,-31],[18,-20],[2,-20]],.84);
       fc.strokeStyle='rgba(180,195,210,.25)';fc.lineWidth=.6;for(let wx=-40;wx<=15;wx+=3.5){fc.beginPath();fc.moveTo(wx,-31);fc.lineTo(wx+3,-20);fc.stroke();}
-      // Exposed bolt dots & heavy steel bull-bar bumper + roof rack
       fc.fillStyle='#8c96a1';for(let rx=-42;rx<=16;rx+=6){fc.fillRect(rx,-17,1.4,1.4);fc.fillRect(rx,-2,1.4,1.4);}
       fc.fillStyle='#2a2e33';fc.strokeStyle='#0a0b0d';fc.lineWidth=1.2;fc.beginPath();fc.roundRect(43,-12,6.5,19,1.5);fc.fill();fc.stroke();
       fc.fillStyle='#4b5259';fc.beginPath();fc.roundRect(44,3,8,6.5,1.5);fc.fill();fc.stroke();
       fc.fillStyle='#d9f4ff';fc.beginPath();fc.arc(45,-7.5,2.2,0,TAU);fc.fill();
       fc.fillStyle='#d92323';fc.fillRect(-46.5,-9,2.5,5.5);
-      // Angular armored fender flares
       fc.fillStyle='#1d2024';fc.strokeStyle='#090a0c';fc.lineWidth=1.3;
       fc.beginPath();fc.moveTo(-50,4);fc.lineTo(-44,-4);fc.lineTo(-24,-4);fc.lineTo(-17,6);fc.lineTo(-21,8);fc.arc(-34,15,17.2,M.PI*1.85,M.PI*1.15,true);fc.closePath();fc.fill();fc.stroke();
       fc.beginPath();fc.moveTo(17,6);fc.lineTo(24,-4);fc.lineTo(44,-4);fc.lineTo(49,4);fc.lineTo(45,7);fc.arc(34,15,17.2,M.PI*1.85,M.PI*1.15,true);fc.closePath();fc.fill();fc.stroke();
     }else if(shape==='peterbilt'){
       farWheels(-39,37,15,14);
-      // Long chassis frame + tandem rear axle housing + shiny chrome fuel tank
       fc.fillStyle='#191d21';fc.strokeStyle='#090b0d';fc.lineWidth=1.2;fc.fillRect(-52,5,96,6);fc.strokeRect(-52,5,96,6);
-      // Chrome vertical exhaust stack behind cab + air cleaner
       const chG=fc.createLinearGradient(-10,0,-3,0);chG.addColorStop(0,'#9aa6b0');chG.addColorStop(.5,'#ffffff');chG.addColorStop(1,'#67727d');
       fc.fillStyle=chG;fc.strokeStyle='#1d2226';fc.lineWidth=1.1;fc.beginPath();fc.roundRect(-8.5,-46,5.5,50,1.5);fc.fill();fc.stroke();
       fc.beginPath();fc.roundRect(-8,-47,6.5,3,1);fc.fill();fc.stroke();
-      // Main Cobalt Blue Sleeper Cab + Long Classic Nose Hood
       const bg=fc.createLinearGradient(0,-42,0,10);bg.addColorStop(0,'#2e74ff');bg.addColorStop(.45,'#154ac4');bg.addColorStop(1,'#0b2978');
       fc.fillStyle=bg;fc.strokeStyle='#091840';fc.lineWidth=1.35;
       fc.beginPath();fc.moveTo(-26,-40);fc.lineTo(14,-40);fc.lineTo(19,-21);fc.lineTo(46,-19);fc.lineTo(48,4);fc.lineTo(44,4);
       fc.arc(37,15,17.2,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-26,6);fc.closePath();fc.fill();fc.stroke();
-      // Sleeper roof chrome visor & orange clearance lights
       fc.fillStyle='#dce6ed';fc.fillRect(-25,-41.5,38,2.5);
       fc.fillStyle='#ff9a1c';for(let lx=-18;lx<=10;lx+=7)fc.fillRect(lx,-42.5,2.5,1.8);
-      // Fiery Red Flames sweeping from nose back across hood & cab!
       fc.fillStyle='#ff281c';fc.strokeStyle='#7cc2ff';fc.lineWidth=.8;
       fc.beginPath();fc.moveTo(46,-17);fc.quadraticCurveTo(32,-16,22,-12);fc.quadraticCurveTo(30,-11,35,-9);fc.quadraticCurveTo(20,-6,8,-3);fc.quadraticCurveTo(18,-1,24,1);fc.quadraticCurveTo(8,3,-4,4);fc.lineTo(-24,4);fc.lineTo(-24,-6);fc.quadraticCurveTo(-8,-10,2,-14);fc.quadraticCurveTo(-12,-13,-22,-12);fc.quadraticCurveTo(-4,-18,16,-19);fc.lineTo(46,-18.5);fc.closePath();fc.fill();fc.stroke();
-      // Cab window + side mirror + chrome air filter canister
       glass(fc,[[-3,-37],[12,-37],[17,-22],[-3,-22]],.76);glass(fc,[[-21,-36],[-11,-36],[-11,-24],[-21,-24]],.76);glint(fc,1,-34,13,-24);
       fc.fillStyle=chG;fc.beginPath();fc.roundRect(14,-21,5.5,13,1.5);fc.fill();fc.stroke();
-      // Chrome fuel tank under doors & step
       fc.beginPath();fc.roundRect(-8,3,25,11,4);fc.fill();fc.stroke();
-      // Massive Chrome Front Grille & Heavy Chrome Bumper
       fc.fillStyle=chG;fc.beginPath();fc.roundRect(45,-19,5,23,1.5);fc.fill();fc.stroke();
       fc.strokeStyle='#39424a';fc.lineWidth=.8;for(let gy=-16;gy<=1;gy+=2.8){fc.beginPath();fc.moveTo(45.6,gy);fc.lineTo(49.4,gy);fc.stroke();}
       fc.fillStyle=chG;fc.strokeStyle='#1b2024';fc.lineWidth=1.2;fc.beginPath();fc.roundRect(44,2.5,8.5,6.5,1.5);fc.fill();fc.stroke();
       fc.fillStyle='#fff6b8';fc.fillRect(45.5,-3,3,4);
-      // Mudflaps behind rear tandem wheels
       fc.fillStyle='#1c2024';fc.fillRect(-53,7,4,15);
     }else if(shape==='porsche'){
       farWheels(-32,26,13,13);
@@ -794,12 +778,9 @@ const GameRenderer=(()=>{
       fc.beginPath();fc.moveTo(-42,4);fc.quadraticCurveTo(-44,-8,-34,-14);fc.quadraticCurveTo(-18,-28,-2,-29);fc.quadraticCurveTo(10,-29,21,-15);fc.quadraticCurveTo(38,-13,44,-4);fc.quadraticCurveTo(46,2,43,7);fc.lineTo(41,7);
       fc.arc(32,13,16,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-16,9);fc.arc(-32,13,16,M.PI*1.88,M.PI*1.12,true);fc.lineTo(-42,6);fc.closePath();fc.fill();fc.stroke();
       fc.strokeStyle='#ffffff';fc.lineWidth=1.2;fc.beginPath();fc.moveTo(-28,-16);fc.quadraticCurveTo(-12,-28,2,-27.5);fc.moveTo(22,-13.5);fc.quadraticCurveTo(34,-12,40,-6);fc.stroke();
-      // Iconic curved 911 greenhouse window
       glass(fc,[[-20,-16],[-8,-25.5],[7,-25.5],[17,-15.5]],.78);glint(fc,-12,-23,9,-17);
-      // Black side splitter lip, front intake & rear red lightbar accent
       fc.fillStyle='#1d2126';fc.fillRect(-15,7.5,31,3);fc.beginPath();fc.roundRect(38,1,7.5,5,1.5);fc.fill();
       fc.fillStyle='#ff2828';fc.fillRect(-43.5,-6,5,2.5);
-      // Iconic round/oval Porsche frog-eye headlight
       fc.fillStyle='#242a30';fc.beginPath();fc.ellipse(35.5,-8.5,4.2,3,-.35,0,TAU);fc.fill();
       fc.fillStyle='#e8f5ff';fc.beginPath();fc.ellipse(36,-8.5,2.8,2,-.35,0,TAU);fc.fill();
     }else if(shape==='db11'){
@@ -809,7 +790,6 @@ const GameRenderer=(()=>{
       fc.fillStyle=dg;fc.strokeStyle='#1c0707';fc.lineWidth=1.3;
       fc.beginPath();fc.moveTo(-43,4);fc.quadraticCurveTo(-44,-10,-32,-15);fc.quadraticCurveTo(-15,-29,0,-29.5);fc.quadraticCurveTo(11,-29.5,20,-15);fc.quadraticCurveTo(39,-13,46,-4);fc.quadraticCurveTo(47,3,44,7);fc.lineTo(42,7);
       fc.arc(33,13,16,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-17,9);fc.arc(-33,13,16,M.PI*1.88,M.PI*1.12,true);fc.lineTo(-43,6);fc.closePath();fc.fill();fc.stroke();
-      // Signature silver floating roof strake & side fender vent
       fc.strokeStyle='#d9e2ea';fc.lineWidth=1.4;fc.beginPath();fc.moveTo(-25,-15.5);fc.quadraticCurveTo(-12,-28,2,-28);fc.stroke();
       glass(fc,[[-20,-15.5],[-8,-26],[7,-26],[17,-15.5]],.8);glint(fc,-11,-23,10,-17);
       fc.fillStyle='#191c20';fc.fillRect(14,-6,9,1.8);fc.fillRect(-16,7.5,33,3);fc.beginPath();fc.roundRect(40,1.5,6.5,4.5,1.5);fc.fill();
@@ -818,13 +798,11 @@ const GameRenderer=(()=>{
     }else if(shape==='laferrari'){
       farWheels(-33,27,13,13);
       bc.fillStyle='#140a0a';bc.fillRect(-40,6,82,6);
-      // Carbon front splitter & rear diffuser
       fc.fillStyle='#1a1d21';fc.beginPath();fc.roundRect(-45,4,92,5,1.5);fc.fill();
       const lg=fc.createLinearGradient(0,-28,0,10);lg.addColorStop(0,'#ff382e');lg.addColorStop(.45,'#de1616');lg.addColorStop(.85,'#990c0c');lg.addColorStop(1,'#5e0606');
       fc.fillStyle=lg;fc.strokeStyle='#1f0505';fc.lineWidth=1.3;
       fc.beginPath();fc.moveTo(-44,3);fc.lineTo(-42,-11);fc.lineTo(-28,-13);fc.quadraticCurveTo(-12,-27,2,-27.5);fc.quadraticCurveTo(13,-27.5,21,-14);fc.quadraticCurveTo(38,-12,47,-2);fc.lineTo(47,5);fc.lineTo(43,5);
       fc.arc(33,13,16,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-17,8);fc.arc(-33,13,16,M.PI*1.88,M.PI*1.12,true);fc.closePath();fc.fill();fc.stroke();
-      // Gloss black canopy roof + deep black side aero scoop + yellow Ferrari shield
       fc.fillStyle='#181b1f';fc.beginPath();fc.moveTo(-22,-14);fc.quadraticCurveTo(-10,-27,2,-27.5);fc.quadraticCurveTo(12,-27.5,20,-14);fc.closePath();fc.fill();fc.stroke();
       glass(fc,[[-16,-15],[-7,-24.5],[6,-24.5],[15,-15]],.75);glint(fc,-9,-22,8,-16);
       fc.fillStyle='#15181c';fc.beginPath();fc.moveTo(-17,6);fc.lineTo(-14,-8);fc.lineTo(6,-5);fc.lineTo(9,6);fc.closePath();fc.fill();
@@ -834,37 +812,29 @@ const GameRenderer=(()=>{
     }else if(shape==='jesko'){
       farWheels(-34,28,13,13);
       bc.fillStyle='#0b0d0f';bc.fillRect(-42,6,86,6);
-      // Carbon black body + vibrant orange splitter & rear swan-neck wing
       const jg=fc.createLinearGradient(0,-28,0,10);jg.addColorStop(0,'#3b414a');jg.addColorStop(.4,'#1c2026');jg.addColorStop(1,'#0b0d10');
       fc.fillStyle=jg;fc.strokeStyle='#050608';fc.lineWidth=1.35;
       fc.beginPath();fc.moveTo(-45,4);fc.lineTo(-42,-12);fc.lineTo(-27,-13);fc.quadraticCurveTo(-11,-27,3,-27.5);fc.quadraticCurveTo(14,-27.5,22,-14);fc.quadraticCurveTo(40,-12,48,-2);fc.lineTo(49,5);fc.lineTo(44,5);
       fc.arc(34,13,16,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-18,8);fc.arc(-34,13,16,M.PI*1.88,M.PI*1.12,true);fc.closePath();fc.fill();fc.stroke();
-      // Swan-neck rear wing with orange accent & roof fin
       fc.fillStyle='#14171b';fc.fillRect(-39,-22,3,12);fc.beginPath();fc.moveTo(-48,-25);fc.lineTo(-26,-23);fc.lineTo(-27,-19.5);fc.lineTo(-47,-21);fc.closePath();fc.fill();fc.stroke();
       fc.fillStyle='#ff7b14';fc.fillRect(-48,-25,3.5,4.5);fc.fillRect(0,-30,7,2.8);
-      // Orange splitter, side rocker stripe & front nose accent
       fc.fillStyle='#ff7b14';fc.fillRect(-45,5,94,2.5);fc.beginPath();fc.moveTo(22,-13);fc.lineTo(46,-3);fc.lineTo(43,-1);fc.lineTo(21,-11);fc.closePath();fc.fill();
-      // Wraparound bubble canopy
       glass(fc,[[-18,-14],[-8,-25],[8,-25],[19,-14]],.74);glint(fc,-10,-22,11,-16);
       fc.fillStyle='#eef8ff';fc.beginPath();fc.ellipse(36,-7.5,5.5,1.5,-.3,0,TAU);fc.fill();
     }else if(shape==='chiron'){
       farWheels(-34,28,13,13);
       bc.fillStyle='#0c0e12';bc.fillRect(-42,6,86,6);
-      // Rear Carbon Black half + Front Bugatti French Racing Blue half
       const rearG=fc.createLinearGradient(0,-28,0,10);rearG.addColorStop(0,'#2f343b');rearG.addColorStop(.5,'#16191d');rearG.addColorStop(1,'#0a0c0e');
       fc.fillStyle=rearG;fc.strokeStyle='#090b0d';fc.lineWidth=1.35;
       fc.beginPath();fc.moveTo(-44,4);fc.quadraticCurveTo(-45,-10,-32,-14);fc.quadraticCurveTo(-16,-28,0,-28.5);fc.quadraticCurveTo(12,-28.5,21,-14);fc.quadraticCurveTo(38,-12,47,-3);fc.quadraticCurveTo(48,3,45,7);fc.lineTo(43,7);
       fc.arc(34,13,16,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-18,9);fc.arc(-34,13,16,M.PI*1.88,M.PI*1.12,true);fc.lineTo(-44,6);fc.closePath();fc.fill();
-      // Clip & paint front Bugatti Racing Blue section cleanly up to the C-bar
       fc.save();fc.clip();
       const blueG=fc.createLinearGradient(0,-28,0,10);blueG.addColorStop(0,'#45a6ff');blueG.addColorStop(.45,'#1078e0');blueG.addColorStop(1,'#094996');
       fc.fillStyle=blueG;fc.beginPath();fc.moveTo(-4,-30);fc.lineTo(52,-30);fc.lineTo(52,15);fc.lineTo(-12,15);fc.quadraticCurveTo(-22,0,-4,-30);fc.closePath();fc.fill();
       fc.restore();
       fc.beginPath();fc.moveTo(-44,4);fc.quadraticCurveTo(-45,-10,-32,-14);fc.quadraticCurveTo(-16,-28,0,-28.5);fc.quadraticCurveTo(12,-28.5,21,-14);fc.quadraticCurveTo(38,-12,47,-3);fc.quadraticCurveTo(48,3,45,7);fc.lineTo(43,7);
       fc.arc(34,13,16,M.PI*1.85,M.PI*1.12,true);fc.lineTo(-18,9);fc.arc(-34,13,16,M.PI*1.88,M.PI*1.12,true);fc.lineTo(-44,6);fc.closePath();fc.stroke();
-      // Iconic silver-chrome Bugatti C-curve
       fc.strokeStyle='#e6eff7';fc.lineWidth=2.3;fc.beginPath();fc.moveTo(4,-27);fc.bezierCurveTo(-18,-25,-22,3,6,6.5);fc.stroke();
-      // Glass cockpit + quad-LED headlights + red rear lightbar
       glass(fc,[[-13,-14],[-6,-24.5],[7,-24.5],[17,-14]],.76);glint(fc,-8,-22,10,-16);
       fc.fillStyle='#11151a';fc.fillRect(34,-9,9,4);fc.fillStyle='#e8f7ff';for(let lx=35;lx<=41;lx+=2)fc.fillRect(lx,-7.8,1.3,1.8);
       fc.fillStyle='#ff2828';fc.fillRect(-43.5,-6,6,2.2);
@@ -896,7 +866,6 @@ const GameRenderer=(()=>{
       c.fillStyle='#1d2226';for(let i=0;i<6;i++){const a=(i/6)*TAU;c.beginPath();c.arc(M.cos(a)*rimR*.56,M.sin(a)*rimR*.56,r*.12,0,TAU);c.fill();}
       c.fillStyle='#4a525a';c.beginPath();c.arc(0,0,rimR*.28,0,TAU);c.fill();
     }else{
-      // Supercar/Sports multi-spoke alloy wheels + colored brake caliper + optional yellow/orange rim lip
       c.fillStyle='#131619';c.beginPath();c.arc(0,0,rimR,0,TAU);c.fill();
       const calCol=shape==='porsche'?'#f5d028':shape==='jesko'?'#ff7b14':shape==='chiron'?'#1c8aff':'#e62020';
       c.fillStyle=calCol;c.beginPath();c.arc(rimR*.35,0,rimR*.32,-.9,.9);c.fill();
@@ -910,7 +879,7 @@ const GameRenderer=(()=>{
     }
     c.restore();
   }
-drawDriver(c,v,x,y){
+ function drawDriver(c,v,x,y){
     c.fillStyle='#2d4d63';c.strokeStyle='#15242e';c.lineWidth=1.3;c.beginPath();c.roundRect(x-6,y+6,12,13,3);c.fill();c.stroke();
     c.fillStyle='#f4c79c';c.beginPath();c.arc(x,y,7.2,0,TAU);c.fill();c.stroke();c.fillStyle=v.accent;c.beginPath();c.arc(x-.5,y-1.5,7.8,M.PI*.92,M.PI*.05);c.closePath();c.fill();c.stroke();
     c.fillStyle='#42d0fa';c.beginPath();c.roundRect(x+1,y-4,6.5,4.5,2);c.fill();c.stroke();
@@ -1538,7 +1507,6 @@ $('homeStartBtn').addEventListener('click',handleHomeStart);$('settingsBtn').add
 syncMuteBtn();
 muteBtn.addEventListener('click',()=>{const d=SaveManager.data;d.muted=!d.muted;SaveManager.persist();syncMuteBtn();if(d.muted){AudioEngine.stopMusic();AudioEngine.setEngine(false,0,0,false);}else{AudioEngine.init();if(G.state==='playing')AudioEngine.startMusic(()=>G.state==='playing');}});
 
-// App Shell: Splash screen, fallback icon, PWA install & auto-pause
 (function initAppShell(){
   const sp=$('appSplash'),fill=$('splashFill'),logo=$('splashLogoImg');
   logo.addEventListener('error',()=>{
@@ -1559,7 +1527,7 @@ muteBtn.addEventListener('click',()=>{const d=SaveManager.data;d.muted=!d.muted;
   if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 })();
 
-openHome();scheduleResize();
+try{openHome();scheduleResize();}catch(e){showToast('Error: '+e.message);}
 })();
 </script>
 </body>
