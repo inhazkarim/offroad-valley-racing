@@ -1,18 +1,20 @@
 {
-  "id": "./",
+  "id": "./index.html",
   "name": "Offroad Valley Racing",
   "short_name": "Offroad Valley",
-  "description": "2D physics hill-climb and offroad car racing game.",
+  "description": "Offroad Valley Racing - Action-packed 2D physics hill-climb and offroad car racing game featuring 9 vehicles, 5 scenic stages, stunt flips, nitro boosts, and full tuning upgrades.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "landscape",
-  "background_color": "#05080a",
+  "background_color": "#03060a",
   "theme_color": "#0e1b2e",
+  "categories": ["games", "racing"],
   "icons": [
     {
       "src": "./icon.png",
-      "sizes": "192x192",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
@@ -20,7 +22,7 @@
       "src": "./icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
