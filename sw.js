@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'offroad-valley-racing-v5';
+const CACHE_NAME = 'offroad-valley-racing-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
