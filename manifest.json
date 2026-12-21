@@ -2,7 +2,7 @@
   "id": "./index.html",
   "name": "Offroad Valley Racing",
   "short_name": "Offroad Valley",
-  "description": "Offroad Valley Racing - Action-packed 2D physics hill-climb and offroad car racing game featuring 10 vehicles, 6 scenic stages, stunt flips, nitro boosts, and full tuning upgrades.",
+  "description": "Offroad Valley Racing - Action-packed 2D physics hill-climb and offroad car racing game featuring 11 vehicles, 7 scenic stages, stunt flips, nitro boosts, and full tuning upgrades.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
